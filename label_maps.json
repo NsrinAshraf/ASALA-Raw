@@ -1,0 +1,17 @@
+{
+  "SMADC": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "Shami": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "IADD": {"files": ["<glob>"], "text_col": "Sentence", "label_col": "Country", "map": {}, "drop": []},
+  "ArSarcasm": {"files": ["<glob>"], "text_col": "tweet", "label_col": "dialect", "map": {}, "drop": []},
+  "NADI": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "QADI": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "ASAD": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "GOOD.MA": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "MSDA-MAC": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "MADAR": {"files": ["MADAR_Corpus/MADAR.corpus.*.tsv"], "text_col": "<column>", "label_from_filename": "MADAR\\.corpus\\.([A-Za-z]+)\\.tsv", "map": {}, "drop": []},
+  "Dial2MSA": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "arHateDataset": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "PADIC": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "North Levantine": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []},
+  "Self-collected": {"files": ["<glob>"], "text_col": "<column>", "label_col": "<column>", "map": {}, "drop": []}
+}

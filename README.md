@@ -1,54 +1,44 @@
-# ASALA Dataset
+# ASALA-Raw: construction scripts
 
-ASALA is a multi-dialect Arabic text dataset derived from authentic conversational speech, including podcasts, street interviews, and public discussion programs. It is designed to support Arabic dialect identification, conversational NLP, language modelling, and related Arabic NLP research.
+ASALA-Raw is not distributed, because it contains text from third-party datasets whose licenses restrict redistribution.
+These scripts document how it was built; each third-party source is available from its provider.
 
-## Dataset Versions
+## Pipeline
+| Step | Script | Records after |
+|---|---|---|
+| Integration and label mapping to 13 labels | integrate.py | 3,366,554 |
+| Duplicates within each label (normalized text) | dedup.py | 2,824,082 |
+| Tags removed, empty records dropped | clean.py | 2,823,975 |
+| Duplicates after tag removal | clean.py | 2,821,629 |
+| Overlap with ASALA-QA | clean.py | 2,821,230 |
+| Mainly Latin script or containing URLs | clean.py | 2,240,413 |
 
-ASALA is released in two complementary versions:
+## Run
+    pip install pandas pyarrow datasets
+    bash run_all.sh /path/to/the/downloaded/sources
+Fill in label_maps.json first. The overlap step needs ASALA-QA (--qa-repo or --qa-dir).
 
-* ASALA-Raw: A large-scale corpus combining self-collected speech-derived Arabic text with publicly available Arabic dialect datasets. It preserves the source-driven characteristics and dialect distribution of the integrated resources. Exact duplicate analysis is provided to characterize textual redundancy in this version.
+## Expected output
+- integrate.py: 3,366,554 records; label_mapping_audit.csv lists every original label and its target.
+- dedup.py: 542,472 removed, 4 empty, 2,824,082 remain.
+- cross_label.py: 17,523 texts under more than one label; 90.74% are AEB-MGH or JRD-LEV.
+- clean.py: removed 107, 2,346, 399 and 580,817; final 2,240,413 records, 87.3 million tokens, median length 11 words.
 
-* ASALA-QA: A quality-assured corpus containing 71,604 manually reviewed records independently collected from conversational sources. The corpus underwent additional manual verification and quality assessment based on selected ISO/IEC 25012 data-quality dimensions, with greater attention to dialect representation and data quality.
-
-ASALA-QA contains three fields:
-
-| Field     | Description                                    |
-| --------- | ---------------------------------------------- |
-| `Text`    | Speech-derived Arabic transcription            |
-| `Dialect` | Assigned Arabic dialect category               |
-| `Country` | Geographic association of the source recording |
-
-Country and dialect represent different levels of information: `Country` describes the geographic association of the source, whereas `Dialect` represents the linguistic variety assigned to the corresponding text.
-
-## Repository Contents
-
-This repository provides scripts and analysis resources supporting the reproducibility and characterization of ASALA:
-
-* `schema_harmonization.py` — harmonizes heterogeneous source schemas into the ASALA structure.
-* `dialect_taxonomy_mapping.py` — maps source-specific dialect labels to the unified ASALA dialect taxonomy.
-* `text_normalization_duplicate_analysis.py` — performs Arabic text normalization, exact-duplicate analysis, and cross-dialect exact-overlap analysis.
-* `ASALA_QA_dataset_specifications.ipynb` — generates descriptive statistics and technical specifications for ASALA-QA, including dialect and country distributions, text-length statistics, lexical statistics, missing values, duplicate analysis, and cross-dialect overlap.
-
-## Duplicate Analysis
-
-For ASALA-Raw, duplicate analysis is used to quantify textual redundancy while preserving the source-driven structure of the integrated corpus. Duplicate rows are not removed from the raw release.
-
-Duplicate detection is based on exact comparison of normalized textual content. The procedure should therefore be interpreted as exact normalized-text duplicate detection and not as semantic or near-duplicate detection.
-
-## Data Splits
-
-ASALA is released without predefined training, validation, or test partitions. Researchers can construct task-specific splits according to their experimental requirements and are encouraged to apply appropriate duplicate and leakage checks when creating evaluation partitions.
-
-## Dataset Access
-
-The ASALA dataset is publicly available on Zenodo.
-
-DOI: https://doi.org/10.5281/zenodo.21859731
-
-## Citation
-
-If you use ASALA in your research, please cite the dataset and its associated data article:
-
-ASALA: A Quality-Assured Multi-Dialect Authentic Spoken Arabic Text Dataset
-
-Zenodo DOI: https://doi.org/10.5281/zenodo.21859731
+## Sources
+| Source | Records | Provider | License found |
+|---|---|---|---|
+| SMADC | 65,208 | Alshutayri and Atwell, WACL 2019 | not found |
+| Shami | 66,245 | github.com/GU-CLASP/shami-corpus | Apache-2.0 |
+| IADD | 129,597 | github.com/JihadZa/IADD | CC BY 4.0; combines DART, Shami, TSAC, PADIC, AOC |
+| ArSarcasm | 10,547 | github.com/iabufarha/ArSarcasm | MIT; tweets |
+| NADI | 30,957 | sites.google.com/view/nadi-shared-task | shared-task license; tweets |
+| QADI | 540,590 | github.com/qcri/QADI | Apache-2.0; tweet IDs only |
+| ASAD | 100,000 | arxiv.org/abs/2011.00578 | not found; tweets |
+| GOOD.MA | 50,000 | Aftiss et al., WACL 2025 | not found |
+| MSDA-MAC | 87,788 | msda.um6p.ma/msda_datasets | not found; tweets |
+| MADAR | 88,200 | camel.abudhabi.nyu.edu/madar-parallel-corpus | non-commercial, internal research use |
+| Dial2MSA | 8,000 | github.com/khered20/Dial2MSA-Verified | not found; tweets |
+| arHateDataset | 34,107 | doi.org/10.1007/s43926-023-00030-9 | not found; tweets |
+| PADIC | 41,600 | sourceforge.net/projects/padic | GPLv3 |
+| North Levantine | 120,600 | hdl.handle.net/11234/1-5033 | CC BY-NC-SA 4.0 |
+| Self-collected | 1,450,640 | not distributed | |
